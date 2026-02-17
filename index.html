@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel McGuire Design Preview</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --active: #f59e0b;
+      --border: #1f2937;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      background: rgba(17, 24, 39, 0.95);
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .title {
+      margin-right: auto;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid #374151;
+      background: #1f2937;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover { border-color: #4b5563; }
+
+    .btn.active {
+      border-color: var(--active);
+      color: #111827;
+      background: var(--active);
+      font-weight: 600;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.85rem;
+      width: 100%;
+    }
+
+    iframe {
+      width: 100%;
+      height: calc(100vh - 74px);
+      border: 0;
+      display: block;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="title">Daniel McGuire Site Design Selector</div>
+    <button class="btn active" data-src="dan_mcguire.html">Design 1: Original</button>
+    <button class="btn" data-src="danMcguire_pardons.html">Design 2: Pardons Focus</button>
+    <button class="btn" data-src="danMcguire_darker_theme.html">Design 3: Dark Theme</button>
+    <div class="hint">Use the buttons to toggle between full-page design options.</div>
+  </div>
+
+  <iframe id="preview" src="dan_mcguire.html" title="Design preview"></iframe>
+
+  <script>
+    const buttons = document.querySelectorAll('.btn');
+    const preview = document.getElementById('preview');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        preview.src = button.dataset.src;
+
+        buttons.forEach((b) => b.classList.remove('active'));
+        button.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
