@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Daniel McGuire, Attorney at Law. Specializing in Pardons, Estate Planning, and Real Estate in Duncannon & Perry County. Restoring rights and protecting futures since 1998.">
+    <title>Daniel McGuire | Attorney at Law | Duncannon, PA</title>
+    
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts: Playfair Display (Editorial Serif) & Lato (Clean Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        ink: {
+                            900: '#1c1917', // Very dark warm grey
+                            800: '#292524',
+                            light: '#44403c',
+                        },
+                        paper: {
+                            50: '#fafaf9', // Stone 50 - Warm white
+                            100: '#f5f5f4', // Stone 100
+                            200: '#e7e5e4',
+                        },
+                        bronze: {
+                            500: '#a16207', // Refined Gold/Bronze
+                            600: '#854d0e',
+                        }
+                    },
+                    backgroundImage: {
+                        'texture': "url('https://www.transparenttextures.com/patterns/cream-paper.png')",
+                    },
+                    boxShadow: {
+                        'elegant': '0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom aesthetics for 10/10 finish */
+        body {
+            background-color: #fafaf9; /* Stone-50 */
+        }
+        .hero-text-shadow {
+            text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+        }
+        /* Subtle line animation */
+        .hover-line::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 1px;
+            background: #a16207;
+            transition: width .3s;
+        }
+        .hover-line:hover::after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-paper-50 text-ink-900 antialiased selection:bg-bronze-500 selection:text-white">
+
+    <!-- Sidebar Navigation (Desktop) / Topbar (Mobile) -->
+    <!-- Creating a unique layout structure distinct from generic top-nav templates -->
+    <nav class="fixed top-0 w-full z-50 bg-paper-50/95 backdrop-blur-md border-b border-ink-900/10 transition-all duration-500" id="navbar">
+        <div class="max-w-[1400px] mx-auto px-6 h-20 flex justify-between items-center">
+            
+            <!-- Logo Mark -->
+            <a href="#" class="group flex items-center gap-3">
+                <div class="w-10 h-10 border border-ink-900 flex items-center justify-center font-serif font-bold text-xl group-hover:bg-ink-900 group-hover:text-paper-50 transition-colors duration-300">
+                    DM
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-serif font-bold text-lg leading-tight tracking-wide text-ink-900">DANIEL McGUIRE</span>
+                    <span class="text-[10px] uppercase tracking-[0.2em] text-bronze-600 font-bold">Counselor at Law</span>
+                </div>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#pardons" class="text-xs uppercase tracking-widest font-bold text-ink-light hover:text-bronze-600 transition-colors hover-line">Pardons</a>
+                <a href="#practice" class="text-xs uppercase tracking-widest font-bold text-ink-light hover:text-bronze-600 transition-colors hover-line">Practice Areas</a>
+                <a href="#about" class="text-xs uppercase tracking-widest font-bold text-ink-light hover:text-bronze-600 transition-colors hover-line">About</a>
+                <a href="#contact" class="px-6 py-2 bg-ink-900 text-paper-50 text-xs uppercase tracking-widest font-bold hover:bg-bronze-600 transition-colors duration-300">
+                    Consultation
+                </a>
+            </div>
+
+            <!-- Mobile Menu Icon -->
+            <button id="mobile-menu-btn" class="md:hidden text-ink-900">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-paper-50 border-b border-ink-900/10 py-6 px-6 shadow-xl">
+            <div class="flex flex-col gap-4 text-center">
+                <a href="#pardons" class="text-sm uppercase tracking-widest font-bold text-ink-900 py-2">Pardons & Expungements</a>
+                <a href="#practice" class="text-sm uppercase tracking-widest font-bold text-ink-900 py-2">Legal Services</a>
+                <a href="#about" class="text-sm uppercase tracking-widest font-bold text-ink-900 py-2">Attorney Profile</a>
+                <a href="#contact" class="text-sm uppercase tracking-widest font-bold text-bronze-600 py-2">Contact Office</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section: Editorial Style -->
+    <header class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- Background Image with "Noir" filter feel -->
+        <div class="absolute inset-0 z-0">
+            <div class="absolute inset-0 bg-gradient-to-r from-paper-50 via-paper-50/90 to-transparent z-10 w-full md:w-3/4"></div>
+            <img src="https://images.unsplash.com/photo-1453945619913-79ec89a82c51?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Courthouse Architecture" class="w-full h-full object-cover object-right grayscale opacity-60 contrast-125">
+        </div>
+
+        <div class="relative z-10 max-w-[1400px] mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-12 w-full">
+            <div class="md:col-span-7 flex flex-col justify-center">
+                <div class="inline-flex items-center gap-2 mb-6 opacity-0 animate-[fadeIn_0.5s_ease-out_forwards]">
+                    <span class="h-[1px] w-12 bg-bronze-600"></span>
+                    <span class="text-bronze-600 font-bold uppercase tracking-widest text-xs">Serving Perry County Since 1998</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.1] text-ink-900 mb-8 opacity-0 animate-[slideUp_0.8s_ease-out_0.2s_forwards]">
+                    Restoring Rights.<br>
+                    <span class="italic text-ink-light font-light">Protecting Futures.</span>
+                </h1>
+                
+                <p class="text-lg text-ink-light max-w-lg leading-relaxed mb-10 opacity-0 animate-[slideUp_0.8s_ease-out_0.4s_forwards] border-l-2 border-bronze-500 pl-6">
+                    Sophisticated legal counsel rooted in Duncannon. Specializing in Pennsylvania Pardons, Estate Planning, and Complex Litigation.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-5 opacity-0 animate-[slideUp_0.8s_ease-out_0.6s_forwards]">
+                    <a href="#pardons" class="group relative px-8 py-4 bg-ink-900 text-paper-50 overflow-hidden">
+                        <span class="relative z-10 uppercase tracking-widest text-xs font-bold group-hover:text-white transition-colors">Start Your Pardon</span>
+                        <div class="absolute inset-0 h-full w-full bg-bronze-600 scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 border border-ink-900 text-ink-900 uppercase tracking-widest text-xs font-bold hover:bg-paper-200 transition-colors">
+                        General Inquiry
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-6 md:left-auto md:right-10 flex flex-col items-center gap-4 z-20">
+            <span class="vertical-text text-[10px] uppercase tracking-widest text-ink-light">Scroll</span>
+            <div class="h-16 w-[1px] bg-ink-200 overflow-hidden">
+                <div class="h-full w-full bg-bronze-600 -translate-y-full animate-[drop_1.5s_infinite]"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Featured Service: Pardons (The 'Unique' Element) -->
+    <section id="pardons" class="py-24 bg-ink-900 text-paper-50 relative overflow-hidden">
+        <!-- Abstract Pattern -->
+        <div class="absolute top-0 right-0 w-1/3 h-full opacity-5 pointer-events-none">
+            <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="0.5" class="w-full h-full text-white">
+                <path d="M0 0 C 50 100 80 100 100 0 M 0 20 C 50 120 80 120 100 20 M 0 40 C 50 140 80 140 100 40"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-[1400px] mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-bronze-500 font-bold uppercase tracking-widest text-sm mb-4">Core Specialization</h2>
+                    <h3 class="font-serif text-4xl md:text-5xl text-white mb-6 leading-tight">
+                        A past mistake shouldn't define your entire future.
+                    </h3>
+                    <p class="text-stone-400 text-lg leading-relaxed mb-8 font-light">
+                        Pennsylvania has one of the most active pardon processes in the nation. A pardon is total forgiveness by the state, restoring rights and clearing the path for employment, housing, and peace of mind.
+                    </p>
+                    
+                    <ul class="space-y-6 border-t border-white/10 pt-8">
+                        <li class="flex items-start gap-4">
+                            <span class="text-bronze-500 font-serif text-2xl italic">01</span>
+                            <div>
+                                <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Expungements</h4>
+                                <p class="text-sm text-stone-400">Removal of non-conviction records and summary offenses from public access.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="text-bronze-500 font-serif text-2xl italic">02</span>
+                            <div>
+                                <h4 class="font-bold text-white uppercase tracking-wider text-sm mb-1">Governor's Pardons</h4>
+                                <p class="text-sm text-stone-400">Complete forgiveness for misdemeanor and felony convictions, restoring 2nd Amendment rights.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <div class="mt-10">
+                        <a href="#contact" class="inline-flex items-center gap-2 text-white border-b border-bronze-500 pb-1 hover:text-bronze-500 transition-colors uppercase tracking-widest text-xs font-bold">
+                            Review Your Eligibility <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="relative h-[600px] bg-stone-800 hidden lg:block overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gavel and Scales" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-overlay hover:scale-105 transition-transform duration-[2s]">
+                    <div class="absolute bottom-8 left-8 bg-paper-50 text-ink-900 p-6 max-w-xs shadow-elegant">
+                        <p class="font-serif italic text-lg leading-snug">"The power of a pardon is the power to rewrite your own ending."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- General Practice Areas -->
+    <section id="practice" class="py-24">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 border-b border-ink-900/10 pb-6">
+                <div>
+                    <h2 class="text-bronze-600 font-bold uppercase tracking-widest text-sm mb-2">Legal Expertise</h2>
+                    <h3 class="font-serif text-4xl text-ink-900">General Practice Areas</h3>
+                </div>
+                <div class="hidden md:block text-right">
+                    <p class="text-ink-light text-sm max-w-xs">Comprehensive counsel for the moments that matter most in life and business.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group p-8 bg-white border border-stone-200 hover:border-bronze-500 transition-all duration-300 hover:shadow-elegant">
+                    <div class="mb-6 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="scroll" class="w-8 h-8 text-bronze-600"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl text-ink-900 mb-4 group-hover:translate-x-2 transition-transform duration-300">Wills & Estates</h4>
+                    <p class="text-ink-light text-sm leading-relaxed mb-6">
+                        Crafting durable estate plans to preserve your assets and ensure your family is protected. 
+                    </p>
+                    <ul class="text-xs text-ink-light space-y-2 mb-6 border-l border-stone-200 pl-4">
+                        <li>Last Will & Testaments</li>
+                        <li>Powers of Attorney</li>
+                        <li>Probate Administration</li>
+                    </ul>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group p-8 bg-white border border-stone-200 hover:border-bronze-500 transition-all duration-300 hover:shadow-elegant">
+                    <div class="mb-6 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="home" class="w-8 h-8 text-bronze-600"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl text-ink-900 mb-4 group-hover:translate-x-2 transition-transform duration-300">Real Estate Law</h4>
+                    <p class="text-ink-light text-sm leading-relaxed mb-6">
+                        Navigating the complexities of property transactions in Perry County. From title search to closing table.
+                    </p>
+                    <ul class="text-xs text-ink-light space-y-2 mb-6 border-l border-stone-200 pl-4">
+                        <li>Residential Closings</li>
+                        <li>Deed Transfers</li>
+                        <li>Property Disputes</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group p-8 bg-white border border-stone-200 hover:border-bronze-500 transition-all duration-300 hover:shadow-elegant">
+                    <div class="mb-6 opacity-50 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="scale" class="w-8 h-8 text-bronze-600"></i>
+                    </div>
+                    <h4 class="font-serif text-2xl text-ink-900 mb-4 group-hover:translate-x-2 transition-transform duration-300">Civil Litigation</h4>
+                    <p class="text-ink-light text-sm leading-relaxed mb-6">
+                        Strategic representation for disputes. We focus on resolving conflicts efficiently, in or out of court.
+                    </p>
+                    <ul class="text-xs text-ink-light space-y-2 mb-6 border-l border-stone-200 pl-4">
+                        <li>Contract Disputes</li>
+                        <li>Magisterial District Court</li>
+                        <li>Consumer Protection</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attorney Bio: Split Layout -->
+    <section id="about" class="py-24 bg-stone-100">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                <div class="lg:w-1/2 relative">
+                    <div class="relative z-10 border border-ink-900/10 p-4 bg-white shadow-elegant rotate-1 hover:rotate-0 transition-transform duration-500">
+                        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Daniel McGuire Office" class="w-full grayscale contrast-125">
+                        <div class="mt-4 flex justify-between items-end">
+                            <span class="font-serif text-ink-900 text-lg">Daniel R. L. McGuire</span>
+                            <span class="text-xs uppercase tracking-widest text-bronze-600">Est. 1998</span>
+                        </div>
+                    </div>
+                    <!-- Decorative Element -->
+                    <div class="absolute -bottom-10 -left-10 w-40 h-40 bg-bronze-600/10 z-0"></div>
+                </div>
+                
+                <div class="lg:w-1/2">
+                    <h2 class="text-bronze-600 font-bold uppercase tracking-widest text-sm mb-4">About The Attorney</h2>
+                    <h3 class="font-serif text-4xl md:text-5xl text-ink-900 mb-8 leading-tight">
+                        Deep roots in the community. <br>
+                        <span class="text-ink-light italic">Unwavering dedication to the law.</span>
+                    </h3>
+                    
+                    <div class="prose prose-stone text-ink-light mb-8">
+                        <p class="text-lg leading-relaxed mb-6">
+                            For over 25 years, I have practiced law with a singular philosophy: every client deserves an advocate who listens first and acts with precision second.
+                        </p>
+                        <p class="leading-relaxed mb-6">
+                            Based in Duncannon, I have dedicated my career to navigating the Pennsylvania legal system for my neighbors. Whether clearing a record to open new doors for a client's future, or securing a family home through a clean title transfer, my practice is built on trust, confidentiality, and results.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-8 border-t border-ink-900/10 pt-8">
+                        <div>
+                            <span class="block text-3xl font-serif text-ink-900">25+</span>
+                            <span class="text-xs uppercase tracking-widest text-ink-light">Years Experience</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-serif text-ink-900">Local</span>
+                            <span class="text-xs uppercase tracking-widest text-ink-light">Duncannon Based</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section: The "Official Document" Look -->
+    <section id="contact" class="py-24 bg-paper-50 relative">
+        <div class="max-w-[1000px] mx-auto px-6">
+            <div class="bg-white p-8 md:p-16 border border-ink-900/10 shadow-elegant relative overflow-hidden">
+                <!-- decorative stamp -->
+                <div class="absolute top-10 right-10 w-24 h-24 border-2 border-bronze-600/20 rounded-full flex items-center justify-center -rotate-12 pointer-events-none hidden md:flex">
+                    <div class="text-center">
+                        <span class="block text-[8px] uppercase tracking-widest text-bronze-600/40">Consultation</span>
+                        <span class="block text-xs font-serif italic text-bronze-600/40">Free Initial</span>
+                    </div>
+                </div>
+
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-4xl text-ink-900 mb-4">Case Evaluation</h2>
+                    <p class="text-ink-light max-w-md mx-auto">Please complete the form below to request a confidential consultation regarding your legal matter.</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); alert('Thank you. Please call the office directly at (717) 215-4847.');" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="text" id="name" class="peer w-full border-b border-stone-300 py-3 bg-transparent text-ink-900 focus:outline-none focus:border-bronze-600 transition-colors placeholder-transparent" placeholder="Name">
+                            <label for="name" class="absolute left-0 -top-3.5 text-xs text-ink-light transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-stone-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-bronze-600">Full Name</label>
+                        </div>
+                        <div class="relative">
+                            <input type="tel" id="phone" class="peer w-full border-b border-stone-300 py-3 bg-transparent text-ink-900 focus:outline-none focus:border-bronze-600 transition-colors placeholder-transparent" placeholder="Phone">
+                            <label for="phone" class="absolute left-0 -top-3.5 text-xs text-ink-light transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-stone-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-bronze-600">Phone Number</label>
+                        </div>
+                    </div>
+                    
+                    <div class="relative">
+                        <select id="service" class="peer w-full border-b border-stone-300 py-3 bg-transparent text-ink-900 focus:outline-none focus:border-bronze-600 transition-colors">
+                            <option value="" disabled selected>Select Area of Interest</option>
+                            <option value="pardon">Pardon / Expungement</option>
+                            <option value="estate">Wills & Estate Planning</option>
+                            <option value="realestate">Real Estate Transaction</option>
+                            <option value="litigation">Civil Litigation / Dispute</option>
+                            <option value="other">Other Legal Matter</option>
+                        </select>
+                    </div>
+
+                    <div class="relative">
+                        <textarea id="message" rows="3" class="peer w-full border-b border-stone-300 py-3 bg-transparent text-ink-900 focus:outline-none focus:border-bronze-600 transition-colors placeholder-transparent" placeholder="Message"></textarea>
+                        <label for="message" class="absolute left-0 -top-3.5 text-xs text-ink-light transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-stone-400 peer-placeholder-shown:top-3 peer-focus:-top-3.5 peer-focus:text-xs peer-focus:text-bronze-600">Brief Description of Matter</label>
+                    </div>
+
+                    <div class="text-center pt-4">
+                        <button type="submit" class="bg-ink-900 text-white px-10 py-4 uppercase tracking-widest text-xs font-bold hover:bg-bronze-600 transition-colors duration-300 shadow-lg">
+                            Submit Inquiry
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Direct Contact Info -->
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div>
+                    <i data-lucide="map-pin" class="w-6 h-6 text-bronze-600 mx-auto mb-3"></i>
+                    <p class="text-ink-900 font-serif">741 Newport Rd<br>Duncannon, PA 17020</p>
+                </div>
+                <div>
+                    <i data-lucide="phone" class="w-6 h-6 text-bronze-600 mx-auto mb-3"></i>
+                    <a href="tel:717-215-4847" class="text-ink-900 font-serif hover:text-bronze-600 transition-colors">(717) 215-4847</a>
+                </div>
+                <div>
+                    <i data-lucide="mail" class="w-6 h-6 text-bronze-600 mx-auto mb-3"></i>
+                    <a href="mailto:office@danielmcguirelaw.com" class="text-ink-900 font-serif hover:text-bronze-600 transition-colors">Contact via Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer: Minimalist -->
+    <footer class="bg-ink-900 text-paper-50 py-16 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center">
+            <div class="mb-8 md:mb-0">
+                <span class="font-serif text-2xl font-bold tracking-tight block mb-2">DANIEL McGUIRE</span>
+                <span class="text-xs uppercase tracking-widest text-stone-500">Attorney at Law</span>
+            </div>
+            
+            <div class="flex gap-8 text-xs text-stone-400 uppercase tracking-wider">
+                <a href="#" class="hover:text-white transition-colors">Disclaimer</a>
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <span>&copy; <script>document.write(new Date().getFullYear())</script> All Rights Reserved</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Animations CSS Keyframes -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes drop {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+    </style>
+
+    <script>
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+            // Animate Icon change if desired or simple toggle
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('shadow-md', 'py-0');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+</html>
