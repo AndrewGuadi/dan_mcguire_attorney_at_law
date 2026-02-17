@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel McGuire | 3 Concepts, 5-Page Previews</title>
+  <style>
+    :root {
+      --bg: #020617;
+      --panel: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --line: #1e293b;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --radius: 14px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 20% 0%, #1e293b 0%, #020617 40%, #01030a 100%);
+      min-height: 100vh;
+    }
+
+    .shell {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border: 1px solid var(--line);
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border-radius: var(--radius);
+      padding: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .row { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+    .spacer { margin-right: auto; }
+
+    .chip {
+      border: 1px solid #334155;
+      background: #0b1222;
+      color: var(--text);
+      padding: .52rem .85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .89rem;
+    }
+    .chip.active { background: var(--accent); color: #0b1020; border-color: var(--accent); font-weight: 700; }
+
+    .tiny { color: var(--muted); font-size: .82rem; }
+
+    .canvas {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #0b1020;
+    }
+
+    .hero {
+      padding: 3.3rem 1.25rem 2.2rem;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .hero h1 { margin: 0 0 .6rem; font-size: clamp(1.9rem, 4vw, 3rem); }
+    .hero p { margin: 0; max-width: 70ch; line-height: 1.6; }
+
+    .section { padding: 1.2rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: .9rem; }
+    .card {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding: .9rem;
+      background: rgba(255,255,255,.03);
+    }
+    .card h3 { margin: 0 0 .45rem; font-size: 1.02rem; }
+    .card p { margin: 0; color: inherit; opacity: .95; line-height: 1.5; }
+
+    .highlight {
+      margin-top: .95rem;
+      border-left: 3px solid currentColor;
+      padding: .8rem .9rem;
+      background: rgba(0,0,0,.16);
+      border-radius: 8px;
+      font-style: italic;
+    }
+
+    .site-nav {
+      display: flex;
+      gap: .55rem;
+      flex-wrap: wrap;
+      margin-top: .9rem;
+    }
+
+    .foot { padding: 1.2rem; border-top: 1px solid rgba(255,255,255,.12); color: var(--muted); font-size: .88rem; }
+
+    .theme-classic { background: linear-gradient(180deg,#f8fafc 0,#eff6ff 100%); color: #0f172a; }
+    .theme-classic .hero { background: linear-gradient(120deg,#0f172a 0,#1d4ed8 80%); color: #f8fafc; }
+    .theme-classic .card { background: #ffffff; border-color: #dbeafe; }
+
+    .theme-pardons { background: linear-gradient(180deg,#fff7ed 0,#ffedd5 100%); color: #431407; }
+    .theme-pardons .hero { background: linear-gradient(120deg,#7c2d12 0,#c2410c 80%); color: #fffbeb; }
+    .theme-pardons .card { background: #fff; border-color: #fed7aa; }
+
+    .theme-dark { background: linear-gradient(180deg,#0b1120 0,#020617 100%); color: #e2e8f0; }
+    .theme-dark .hero { background: linear-gradient(120deg,#020617 0,#1e293b 60%, #334155 100%); color: #f8fafc; }
+    .theme-dark .card { background: #0f172a; border-color: #334155; }
+
+    @media (max-width: 700px) {
+      .hero { padding-top: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <div class="row">
+        <strong class="spacer">Client Preview: 3 Design Concepts × 5 Pages</strong>
+        <span class="tiny" id="status"></span>
+      </div>
+      <div class="row" style="margin-top:.65rem">
+        <button class="chip design active" data-design="classic">Design 1 · Classic Professional</button>
+        <button class="chip design" data-design="pardons">Design 2 · Pardons Focus</button>
+        <button class="chip design" data-design="dark">Design 3 · Editorial Dark</button>
+      </div>
+      <div class="row" style="margin-top:.65rem" id="page-tabs"></div>
+      <div class="tiny" style="margin-top:.6rem">Single self-contained file; toggle both design and page to preview full 5-page structures.</div>
+    </div>
+
+    <main id="app" class="canvas"></main>
+  </div>
+
+  <script>
+    const pages = ['Home', 'About', 'Practice Areas', 'Testimonials', 'Contact'];
+    const content = {
+      classic: {
+        name: 'Classic Professional',
+        className: 'theme-classic',
+        tagline: 'Trusted local counsel with statewide capability.',
+        blocks: {
+          'Home': {
+            intro: 'A confident, traditional law-firm presentation focused on credibility, clarity, and immediate next steps for potential clients.',
+            cards: [
+              ['25+ Years', 'Serving Perry County and Central Pennsylvania with long-term client relationships.'],
+              ['General Practice', 'Estate planning, real estate, small business, contracts, and civil matters.'],
+              ['Response Promise', 'Phone calls and inquiries are handled with urgency and direct attorney guidance.']
+            ],
+            quote: '“Practical legal strategy, clearly explained and carefully executed.”'
+          },
+          'About': {
+            intro: 'Position this page as a personal story plus professional qualifications: admissions, approach, and commitment to community.',
+            cards: [
+              ['Professional Bio', 'Daniel McGuire has represented individuals, families, and businesses since 1998 with straightforward counsel.'],
+              ['Philosophy', 'Clients get realistic expectations, transparent communication, and step-by-step planning.'],
+              ['Community', 'A Duncannon-based office with deep local roots and practical courtroom experience.']
+            ],
+            quote: '“Clients deserve plain language, not legal jargon.”'
+          },
+          'Practice Areas': {
+            intro: 'Organized service lines with direct outcomes and plain-language explanations to improve conversion.',
+            cards: [
+              ['Estate Planning', 'Wills, powers of attorney, and durable plans that protect family assets.'],
+              ['Real Estate', 'Residential and commercial transactions, deed preparation, and title issue support.'],
+              ['Civil Matters', 'Negotiation, dispute resolution, and litigation strategy when needed.']
+            ],
+            quote: '“Every case starts with listening, not assumptions.”'
+          },
+          'Testimonials': {
+            intro: 'Demonstrate trust through specific examples: responsiveness, clarity, and outcomes.',
+            cards: [
+              ['Client Story #1', '“Dan guided our property matter from confusion to a clean closing.”'],
+              ['Client Story #2', '“We finally understood our estate plan and felt fully prepared.”'],
+              ['Client Story #3', '“Clear advice, no surprises, and professional follow-through.”']
+            ],
+            quote: '“Long-term client confidence is earned case by case.”'
+          },
+          'Contact': {
+            intro: 'Strong conversion page with office details, consultation expectations, and simple intake prompts.',
+            cards: [
+              ['Office', 'Duncannon, Pennsylvania · Local counsel with regional reach.'],
+              ['Consultations', 'Initial meetings designed to define options, risks, and recommended next steps.'],
+              ['Get Started', 'Call, email, or submit an inquiry with your preferred timeline and legal issue.']
+            ],
+            quote: '“Let’s build a legal plan that protects what matters most.”'
+          }
+        }
+      },
+      pardons: {
+        name: 'Pardons Focus',
+        className: 'theme-pardons',
+        tagline: 'Second-chance legal services with a guided, strategic process.',
+        blocks: {
+          'Home': { intro: 'This concept emphasizes record-clearing and restoration pathways while still supporting broader legal needs.', cards: [['Pardons', 'Guided strategy from eligibility review to hearing preparation.'], ['Expungements', 'Record-clearing support to improve housing and employment opportunities.'], ['Rights Restoration', 'Case-by-case analysis for professional and civic recovery goals.']], quote: '“Your past should not permanently define your future.”' },
+          'About': { intro: 'Build confidence with a process-oriented narrative that explains milestones, timing, and realistic outcomes.', cards: [['Why This Work', 'Focused advocacy for clients seeking stability and new opportunities.'], ['Process Model', 'Intake → records review → narrative development → submission support.'], ['Expectations', 'Honest guidance on timelines, evidentiary strength, and alternatives.']], quote: '“Prepared stories and complete records move cases forward.”' },
+          'Practice Areas': { intro: 'Broaden beyond pardons while keeping redemption and future-planning as core themes.', cards: [['Pardon Applications', 'Document strategy, personal statement drafting, and hearing preparation.'], ['Collateral Consequences', 'Address barriers affecting jobs, licensure, and housing.'], ['Related Legal Planning', 'Coordinate estate, employment, and family concerns after record relief.']], quote: '“A strong application is both legal and personal.”' },
+          'Testimonials': { intro: 'Testimonials focus on dignity, communication, and real-life impact after legal relief.', cards: [['Client Story #1', '“I was treated with respect and felt prepared every step of the way.”'], ['Client Story #2', '“The process finally made sense, and I knew what to expect.”'], ['Client Story #3', '“After relief, I could pursue work I had been blocked from for years.”']], quote: '“Second-chance advocacy requires detail and compassion.”' },
+          'Contact': { intro: 'Encourage intake by reducing uncertainty around first steps and required documents.', cards: [['Before You Call', 'Gather docket numbers, dates, and any prior filings if available.'], ['Consultation Goals', 'Identify eligibility pathways and create an evidence roadmap.'], ['Next Actions', 'Receive a documented action plan with practical timeline expectations.']], quote: '“One conversation can turn uncertainty into momentum.”' }
+        }
+      },
+      dark: {
+        name: 'Editorial Dark',
+        className: 'theme-dark',
+        tagline: 'Modern, premium storytelling with depth and authority.',
+        blocks: {
+          'Home': { intro: 'A high-contrast, high-impact presentation for clients who want confident guidance through complex legal decisions.', cards: [['Strategic Counsel', 'Matter framing, risk mapping, and decisive action planning.'], ['Composed Advocacy', 'Negotiation first; litigation when necessary and prepared.'], ['Client Intelligence', 'Frequent updates with transparent tradeoffs and recommendations.']], quote: '“Clarity under pressure is the hallmark of great counsel.”' },
+          'About': { intro: 'This page combines voice, values, and track record with a polished editorial look for premium positioning.', cards: [['Track Record', 'Decades of broad legal representation with a reputation for directness.'], ['Method', 'Issue diagnosis, leverage analysis, and implementation cadence.'], ['Counsel Style', 'Thoughtful, disciplined, and always aligned to client priorities.']], quote: '“Effective advocacy starts with disciplined preparation.”' },
+          'Practice Areas': { intro: 'Present services as integrated legal systems rather than isolated one-off tasks.', cards: [['Estate & Legacy', 'Protective planning designed for change over time.'], ['Property & Transactions', 'Deal structuring, document precision, and risk containment.'], ['Disputes & Litigation', 'Escalation-ready strategy from pre-suit through courtroom representation.']], quote: '“The best legal outcome is planned before conflict peaks.”' },
+          'Testimonials': { intro: 'Use refined social proof centered on trust, command, and execution quality.', cards: [['Client Story #1', '“Professional, precise, and relentlessly prepared.”'], ['Client Story #2', '“We had options clearly mapped before each decision point.”'], ['Client Story #3', '“A calm, strategic presence in a difficult dispute.”']], quote: '“When stakes are high, process discipline wins.”' },
+          'Contact': { intro: 'A premium intake experience that sets tone: strategic, prompt, and organized.', cards: [['Initial Briefing', 'Outline goals, constraints, and immediate legal pressure points.'], ['Engagement Fit', 'Confirm scope, cadence, and communication preferences.'], ['Action Framework', 'Receive prioritized steps for first 30 days of legal work.']], quote: '“Start with structure; move forward with confidence.”' }
+        }
+      }
+    };
+
+    let state = { design: 'classic', page: 'Home' };
+
+    const app = document.getElementById('app');
+    const pageTabs = document.getElementById('page-tabs');
+    const status = document.getElementById('status');
+
+    function renderPageTabs() {
+      pageTabs.innerHTML = '';
+      pages.forEach((page) => {
+        const btn = document.createElement('button');
+        btn.className = `chip page ${state.page === page ? 'active' : ''}`;
+        btn.textContent = page;
+        btn.addEventListener('click', () => {
+          state.page = page;
+          render();
+        });
+        pageTabs.appendChild(btn);
+      });
+    }
+
+    function render() {
+      document.querySelectorAll('.chip.design').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.design === state.design);
+      });
+      renderPageTabs();
+
+      const d = content[state.design];
+      const b = d.blocks[state.page];
+      status.textContent = `${d.name} · ${state.page} (page ${pages.indexOf(state.page) + 1} of 5)`;
+
+      app.className = `canvas ${d.className}`;
+      app.innerHTML = `
+        <section class="hero">
+          <h1>${state.page}</h1>
+          <p><strong>${d.tagline}</strong> ${b.intro}</p>
+          <div class="site-nav">
+            ${pages.map((p) => `<span class="tiny" style="padding:.3rem .55rem;border:1px solid rgba(255,255,255,.25);border-radius:999px;${p===state.page?'font-weight:700;':''}">${p}</span>`).join('')}
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="grid">
+            ${b.cards.map(([t, c]) => `<article class="card"><h3>${t}</h3><p>${c}</p></article>`).join('')}
+          </div>
+          <div class="highlight">${b.quote}</div>
+        </section>
+
+        <footer class="foot">Preview mode only · Design: <strong>${d.name}</strong> · This single file simulates a complete 5-page website architecture for client review.</footer>
+      `;
+    }
+
+    document.querySelectorAll('.chip.design').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.design = btn.dataset.design;
+        state.page = 'Home';
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>
